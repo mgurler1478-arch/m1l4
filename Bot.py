@@ -1,29 +1,16 @@
+import os
+import random
 import discord
-from discord.ext import commands, tasks
+from discord.ext import commands
 
 intents = discord.Intents.default()
 intents.message_content = True
 
 bot = commands.Bot(command_prefix='$', intents=intents)
-counter = 0
-
-@tasks.loop(seconds=60)
-async def my_background_task():
-    global counter
-    channel = bot.get_channel(1234567)  # Buraya kendi kanal ID'ni yaz
-    if channel:
-        counter += 1
-        await channel.send(counter)
-
-@my_background_task.before_loop
-async def before_my_task():
-    await bot.wait_until_ready()
 
 @bot.event
 async def on_ready():
     print(f'{bot.user} olarak giriş yaptık')
-    if not my_background_task.is_running():
-        my_background_task.start()
 
 @bot.command()
 async def hello(ctx):
@@ -34,7 +21,50 @@ async def heh(ctx, count_heh = 5):
     await ctx.send("he" * count_heh)
 
 @bot.command()
-async def add(ctx, left: int, right: int):
-    await ctx.send(left + right)
+async def mem(ctx):
+    with open('image/menemen.png', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()
+async def mem2(ctx):
+    with open('image/menemen2.png', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()
+async def mem3(ctx):
+    with open('image/menemen3.png', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()
+async def mem4(ctx):
+    with open('image/menemen4.jpg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()
+async def menemengorseli(ctx):
+    with open('image/menemengorseli.jpeg', 'rb') as f:
+        # Dönüştürülen Discord kütüphane dosyasını bu değişkende saklayalım!
+        picture = discord.File(f)
+   # Daha sonra bu dosyayı bir parametre olarak gönderebiliriz!
+    await ctx.send(file=picture)
+
+@bot.command()
+async def menemen(ctx):
+    img_name = random.choice(os.listdir('image'))
+    with open(f'image/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+
 
 bot.run("Gizli Token Buraya")
